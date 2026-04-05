@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atmosferno.art — Кухни и мебель на заказ во Владивостоке</title>
+<meta name="description" content="Кухни и корпусная мебель на заказ во Владивостоке. Индивидуальный проект, собственное производство, гарантия 5 лет.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0c0b0a;
+  --bg-card:#161412;
+  --bg-elevated:#1e1b18;
+  --text:#f5f0eb;
+  --text-muted:#9a938a;
+  --accent:#c8956c;
+  --accent-hover:#d4a57e;
+  --accent-glow:rgba(200,149,108,.15);
+  --border:rgba(200,149,108,.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --transition:.4s cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ═══ UTILITIES ═══ */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:32px;height:1px;background:var(--accent)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:600;line-height:1.15;margin-bottom:20px}
+.section-desc{color:var(--text-muted);font-size:1.05rem;max-width:560px;line-height:1.7}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#0c0b0a;padding:16px 36px;border-radius:60px;font-weight:700;font-size:.95rem;letter-spacing:.02em;transition:var(--transition);position:relative;overflow:hidden}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,149,108,.25)}
+.btn-primary svg{width:18px;height:18px;transition:transform .3s}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);color:var(--text);padding:14px 32px;border-radius:60px;font-weight:600;font-size:.9rem;transition:var(--transition)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+
+/* ═══ REVEAL ANIMATIONS ═══ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ═══ HEADER ═══ */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:var(--transition)}
+.header.scrolled{background:rgba(12,11,10,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-size:.85rem;font-weight:500;color:var(--text-muted);transition:color .3s;letter-spacing:.01em}
+.nav a:hover{color:var(--text)}
+.header-cta{background:var(--accent);color:#0c0b0a;padding:10px 24px;border-radius:60px;font-weight:700;font-size:.8rem;letter-spacing:.02em;transition:var(--transition)}
+.header-cta:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;width:28px;padding:4px 0}
+.burger span{height:2px;background:var(--text);border-radius:2px;transition:var(--transition)}
+
+/* ═══ MOBILE NAV ═══ */
+.mobile-nav{position:fixed;inset:0;background:rgba(12,11,10,.97);backdrop-filter:blur(30px);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav a{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:500;transition:color .3s}
+.mobile-nav a:hover{color:var(--accent)}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:100px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.35;filter:brightness(.7)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,.4) 0%,rgba(12,11,10,.95) 100%)}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-glow);border:1px solid var(--border);padding:8px 20px;border-radius:60px;font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:28px;letter-spacing:.03em}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6.5vw,4.5rem);font-weight:600;line-height:1.08;margin-bottom:24px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{color:var(--text-muted);font-size:1.15rem;line-height:1.7;max-width:520px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid var(--border)}
+.hero-stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:600;color:var(--text)}
+.hero-stat-value span{color:var(--accent)}
+.hero-stat-label{font-size:.78rem;color:var(--text-muted);margin-top:4px;letter-spacing:.03em}
+
+/* ═══ MARQUEE ═══ */
+.marquee{overflow:hidden;padding:28px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-card)}
+.marquee-track{display:flex;gap:48px;animation:marquee 30s linear infinite;width:max-content}
+.marquee-item{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:500;color:var(--text-muted);white-space:nowrap;display:flex;align-items:center;gap:16px}
+.marquee-item::after{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ PROBLEMS ═══ */
+.problems-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.problem-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:36px 28px;transition:var(--transition);position:relative;overflow:hidden}
+.problem-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s}
+.problem-card:hover::before{opacity:1}
+.problem-icon{width:48px;height:48px;background:var(--accent-glow);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:1.4rem}
+.problem-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+.problem-card p{font-size:.88rem;color:var(--text-muted);line-height:1.65}
+
+/* ═══ SOLUTION ═══ */
+.solution{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.solution-image{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3}
+.solution-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.solution-image:hover img{transform:scale(1.03)}
+.solution-image::after{content:'';position:absolute;inset:0;border-radius:var(--radius);border:1px solid var(--border)}
+.solution-steps{display:flex;flex-direction:column;gap:28px}
+.solution-step{display:flex;gap:20px;align-items:flex-start}
+.step-num{width:40px;height:40px;min-width:40px;border-radius:10px;background:var(--accent-glow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:var(--accent)}
+.step-content h4{font-weight:700;font-size:1rem;margin-bottom:4px}
+.step-content p{font-size:.88rem;color:var(--text-muted);line-height:1.6}
+
+/* ═══ ADVANTAGES ═══ */
+.advantages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.advantage-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;transition:var(--transition)}
+.advantage-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.advantage-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:600;color:var(--accent);line-height:1}
+.advantage-unit{font-size:.85rem;color:var(--accent);font-weight:600;margin-bottom:12px}
+.advantage-card h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.advantage-card p{font-size:.82rem;color:var(--text-muted);line-height:1.55}
+
+/* ═══ SERVICES / PORTFOLIO ═══ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.service-card{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:3/4;cursor:pointer;group:true}
+.service-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.service-card:hover img{transform:scale(1.06)}
+.service-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,11,10,.9) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:var(--transition)}
+.service-card:hover .service-overlay{background:linear-gradient(180deg,transparent 30%,rgba(12,11,10,.95) 100%)}
+.service-tag{display:inline-block;background:var(--accent);color:#0c0b0a;padding:4px 14px;border-radius:60px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;width:fit-content}
+.service-overlay h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;margin-bottom:6px}
+.service-overlay p{font-size:.82rem;color:var(--text-muted);line-height:1.5}
+
+/* ═══ REVIEWS ═══ */
+.reviews{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.review-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;transition:var(--transition)}
+.review-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.review-stars{display:flex;gap:3px;margin-bottom:16px;color:var(--accent);font-size:.9rem}
+.review-text{font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--accent)}
+.review-name{font-weight:700;font-size:.88rem}
+.review-role{font-size:.75rem;color:var(--text-muted)}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.about-image{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/4;position:relative}
+.about-image img{width:100%;height:100%;object-fit:cover}
+.about-image::after{content:'';position:absolute;inset:0;border:1px solid var(--border);border-radius:var(--radius)}
+.about-text p{color:var(--text-muted);font-size:.95rem;line-height:1.75;margin-bottom:16px}
+.about-text p strong{color:var(--text);font-weight:600}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.about-feature{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
+.about-feature::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ═══ FAQ ═══ */
+.faq-list{max-width:760px;margin:48px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:var(--transition)}
+.faq-item.active{border-color:var(--accent)}
+.faq-question{width:100%;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:.95rem;text-align:left;color:var(--text);transition:color .3s}
+.faq-question:hover{color:var(--accent)}
+.faq-icon{width:28px;height:28px;min-width:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:.85rem;color:var(--text-muted)}
+.faq-item.active .faq-icon{background:var(--accent);border-color:var(--accent);color:#0c0b0a;transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}
+.faq-answer-inner{padding:0 28px 22px;font-size:.9rem;color:var(--text-muted);line-height:1.7}
+
+/* ═══ CTA ═══ */
+.cta-section{text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-section .section-title{max-width:600px;margin:0 auto 16px}
+.cta-section .section-desc{margin:0 auto 36px;text-align:center}
+
+/* ═══ FOOTER ═══ */
+.footer{background:var(--bg-card);border-top:1px solid var(--border);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand p{color:var(--text-muted);font-size:.88rem;line-height:1.65;margin-top:12px;max-width:280px}
+.footer-heading{font-weight:700;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:.88rem;color:var(--text-muted);transition:color .3s}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--text-muted)}
+
+/* ═══ FIXED CALL BUTTON ═══ */
+.fixed-call{display:none;position:fixed;bottom:24px;right:24px;z-index:90;width:60px;height:60px;background:var(--accent);border-radius:50%;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(200,149,108,.35);transition:var(--transition);animation:callPulse 2s infinite}
+.fixed-call:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(200,149,108,.5)}
+.fixed-call svg{width:24px;height:24px;color:#0c0b0a}
+@keyframes callPulse{0%,100%{box-shadow:0 8px 32px rgba(200,149,108,.35)}50%{box-shadow:0 8px 32px rgba(200,149,108,.55)}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){
+  .nav{display:none}
+  .burger{display:flex}
+  .advantages-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .reviews-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .section{padding:72px 0}
+  .hero{min-height:100svh;padding-top:80px}
+  .hero-stats{gap:28px;flex-wrap:wrap}
+  .hero-stat-value{font-size:1.6rem}
+  .solution-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+  .advantages-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .services-grid .service-card:nth-child(n+4){display:none}
+  .reviews-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .fixed-call{display:flex}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn-primary,.hero-actions .btn-outline{width:100%;justify-content:center}
+  .advantages-grid{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">atmosferno<span>.</span>art</a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#about">О нас</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="tel:+79025055657" class="header-cta">Позвонить</a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══ MOBILE NAV ═══ -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMobileNav()">Услуги</a>
+  <a href="#advantages" onclick="closeMobileNav()">Преимущества</a>
+  <a href="#reviews" onclick="closeMobileNav()">Отзывы</a>
+  <a href="#about" onclick="closeMobileNav()">О нас</a>
+  <a href="#faq" onclick="closeMobileNav()">Вопросы</a>
+  <a href="tel:+79025055657" class="btn-primary" onclick="closeMobileNav()">Позвонить</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=80" alt="Кухня" loading="eager">
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge reveal">Владивосток &bull; Собственное производство</div>
+    <h1 class="reveal reveal-delay-1">Кухня, которая<br>станет <em>центром</em><br>вашего дома</h1>
+    <p class="reveal reveal-delay-2">Проектируем и производим мебель, которая точно вписывается в ваше пространство. Без компромиссов в качестве, с вниманием к каждому миллиметру.</p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="tel:+79025055657" class="btn-primary">
+        Рассчитать стоимость
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-outline">Смотреть работы</a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div>
+        <div class="hero-stat-value">8<span>+</span></div>
+        <div class="hero-stat-label">лет на рынке</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">1200<span>+</span></div>
+        <div class="hero-stat-label">проектов сдано</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">5</div>
+        <div class="hero-stat-label">лет гарантии</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Кухни на заказ</div>
+    <div class="marquee-item">Шкафы-купе</div>
+    <div class="marquee-item">Гардеробные</div>
+    <div class="marquee-item">Прихожие</div>
+    <div class="marquee-item">Детские</div>
+    <div class="marquee-item">Офисная мебель</div>
+    <div class="marquee-item">Столешницы</div>
+    <div class="marquee-item">Корпусная мебель</div>
+    <div class="marquee-item">Кухни на заказ</div>
+    <div class="marquee-item">Шкафы-купе</div>
+    <div class="marquee-item">Гардеробные</div>
+    <div class="marquee-item">Прихожие</div>
+    <div class="marquee-item">Детские</div>
+    <div class="marquee-item">Офисная мебель</div>
+    <div class="marquee-item">Столешницы</div>
+    <div class="marquee-item">Корпусная мебель</div>
+  </div>
+</div>
+
+<!-- ═══ PROBLEMS ═══ -->
+<section class="section" id="problems">
+  <div class="container">
+    <div class="section-label reveal">Знакомо?</div>
+    <h2 class="section-title reveal">Почему стандартная мебель<br>не работает</h2>
+    <p class="section-desc reveal">Типовые решения не учитывают особенности вашей квартиры. Вот с чем сталкиваются наши клиенты до обращения к нам:</p>
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <div class="problem-icon">&#128207;</div>
+        <h3>Не влезает ни в один угол</h3>
+        <p>Стандартные размеры не совпадают с вашими стенами. Зазоры, торчащие трубы, неудобные подходы к окну.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">&#128176;</div>
+        <h3>Переплата за бренд</h3>
+        <p>Салонные наценки удваивают стоимость. Вы платите за витрину и логотип, а не за качество материалов.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">&#9203;</div>
+        <h3>Месяцы ожидания</h3>
+        <p>Заказ из другого города — это неизвестные сроки, повреждения при доставке и некому предъявить.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">&#128683;</div>
+        <h3>Фурнитура на один сезон</h3>
+        <p>Дешёвые петли и направляющие разбалтываются через полгода. Ящики перестают закрываться.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOLUTION ═══ -->
+<section class="section solution" id="solution">
+  <div class="container">
+    <div class="section-label reveal">Наш подход</div>
+    <h2 class="section-title reveal">От замера до монтажа — <br>всё под контролем</h2>
+    <div class="solution-grid">
+      <div class="solution-image reveal">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Процесс проектирования мебели" loading="lazy">
+      </div>
+      <div class="solution-steps">
+        <div class="solution-step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Выезд и замер</h4>
+            <p>Дизайнер приезжает бесплатно, фиксирует все размеры с точностью до миллиметра и обсуждает ваши пожелания.</p>
+          </div>
+        </div>
+        <div class="solution-step reveal reveal-delay-1">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>3D-проект и смета</h4>
+            <p>Вы видите будущую кухню в объёме ещё до начала производства. Цена фиксируется и не меняется.</p>
+          </div>
+        </div>
+        <div class="solution-step reveal reveal-delay-2">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Производство</h4>
+            <p>Собственный цех во Владивостоке. Немецкое оборудование, европейские материалы, контроль на каждом этапе.</p>
+          </div>
+        </div>
+        <div class="solution-step reveal reveal-delay-3">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Доставка и монтаж</h4>
+            <p>Бережная доставка, профессиональная установка. Убираем за собой. Гарантия — 5 лет.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGES ═══ -->
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-label reveal">Почему мы</div>
+    <h2 class="section-title reveal">Цифры говорят<br>за нас</h2>
+    <div class="advantages-grid">
+      <div class="advantage-card reveal">
+        <div class="advantage-num">14</div>
+        <div class="advantage-unit">дней</div>
+        <h3>Средний срок</h3>
+        <p>От утверждения проекта до монтажа готовой кухни у вас дома</p>
+      </div>
+      <div class="advantage-card reveal reveal-delay-1">
+        <div class="advantage-num">0</div>
+        <div class="advantage-unit">рублей</div>
+        <h3>Замер и проект</h3>
+        <p>Выезд дизайнера с 3D-визуализацией — бесплатно и без обязательств</p>
+      </div>
+      <div class="advantage-card reveal reveal-delay-2">
+        <div class="advantage-num">100%</div>
+        <div class="advantage-unit">точность</div>
+        <h3>Идеальная подгонка</h3>
+        <p>Изготовление по вашим размерам на немецком оборудовании</p>
+      </div>
+      <div class="advantage-card reveal reveal-delay-3">
+        <div class="advantage-num">5</div>
+        <div class="advantage-unit">лет</div>
+        <h3>Гарантия</h3>
+        <p>На мебель и фурнитуру. Blum, Hettich, Egger — только проверенные бренды</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES / PORTFOLIO ═══ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-label reveal">Что мы делаем</div>
+    <h2 class="section-title reveal">Мебель для каждой<br>комнаты</h2>
+    <p class="section-desc reveal">Каждый проект — уникален. Мы не продаём готовые модули. Мы создаём мебель, которая существует в единственном экземпляре — для вас.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Кухня на заказ" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Хит</span>
+          <h3>Кухни</h3>
+          <p>Прямые, угловые, островные. С интеграцией техники и подсветкой.</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Шкаф-купе на заказ" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Популярное</span>
+          <h3>Шкафы и гардеробные</h3>
+          <p>Встроенные решения, которые используют каждый сантиметр.</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Мебель для гостиной" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Комплекс</span>
+          <h3>Гостиные и спальни</h3>
+          <p>Комоды, тумбы, стеллажи. Единый стиль всей квартиры.</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80" alt="Мебель для ванной" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Влагостойкая</span>
+          <h3>Ванные комнаты</h3>
+          <p>Влагостойкие материалы, продуманное хранение, элегантный вид.</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=600&q=80" alt="Мебель для прихожей" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Компактно</span>
+          <h3>Прихожие</h3>
+          <p>Вешалки, обувницы, зеркала. Функциональность в узком пространстве.</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Мебель для детской" loading="lazy">
+        <div class="service-overlay">
+          <span class="service-tag">Безопасно</span>
+          <h3>Детские</h3>
+          <p>Экологичные материалы, скруглённые углы, яркие решения.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-label reveal">Отзывы</div>
+    <h2 class="section-title reveal">Что говорят наши<br>клиенты</h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Заказывали кухню в новую квартиру. Приехали, замерили, через две недели всё стояло. Качество фурнитуры отличное — полгода прошло, всё работает идеально.</p>
+        <div class="review-author">
+          <div class="review-avatar">АК</div>
+          <div>
+            <div class="review-name">Анна К.</div>
+            <div class="review-role">Кухня 12 м², угловая</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Сделали шкаф-купе в прихожую с нестандартной нишей. Подогнали идеально — ни щелей, ни зазоров. Рекомендую всем знакомым.</p>
+        <div class="review-author">
+          <div class="review-avatar">ДМ</div>
+          <div>
+            <div class="review-name">Дмитрий М.</div>
+            <div class="review-role">Шкаф-купе, прихожая</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-text">Третий раз обращаемся — сначала кухня, потом детская, теперь гардеробная. Всегда в срок, всегда качественно. Наш мебельщик навсегда.</p>
+        <div class="review-author">
+          <div class="review-avatar">ЕС</div>
+          <div>
+            <div class="review-name">Елена С.</div>
+            <div class="review-role">Постоянный клиент</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label reveal">О компании</div>
+    <h2 class="section-title reveal">Мы — Atmosferno</h2>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=800&q=80" alt="Производство мебели" loading="lazy">
+      </div>
+      <div class="about-text">
+        <p class="reveal"><strong>Собственное производство во Владивостоке</strong> — это не просто слова. Это 200 м² цеха, немецкие станки и команда, которая знает древесину на ощупь.</p>
+        <p class="reveal">Мы не посредники. Между вашей идеей и готовой кухней — только наши руки. Без перепродаж, без скрытых наценок, без сюрпризов в смете.</p>
+        <p class="reveal">Каждый проект начинается с вопроса: <strong>«Как вы живёте?»</strong> — потому что хорошая мебель подстраивается под привычки, а не наоборот.</p>
+        <div class="about-features reveal">
+          <div class="about-feature">Фурнитура Blum, Hettich</div>
+          <div class="about-feature">Материалы Egger, Kronospan</div>
+          <div class="about-feature">3D-проектирование</div>
+          <div class="about-feature">Бесплатный замер</div>
+          <div class="about-feature">Гарантия 5 лет</div>
+          <div class="about-feature">Рассрочка 0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-label reveal" style="justify-content:center">Частые вопросы</div>
+    <h2 class="section-title reveal" style="text-align:center">Ответы на ваши<br>вопросы</h2>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Сколько стоит кухня на заказ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Стоимость зависит от размеров, материалов и фурнитуры. Средний диапазон — от 120 000 до 450 000 рублей. Точную цену рассчитаем после бесплатного замера и утверждения проекта. Цена в договоре — окончательная.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-question">
+          Какие сроки изготовления?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">В среднем — 14 рабочих дней от утверждения проекта. Сложные проекты с нестандартными решениями — до 21 дня. Срок фиксируется в договоре.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-question">
+          Какие материалы используете?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Работаем с ЛДСП и МДФ от Egger и Kronospan (Австрия, Россия). Фурнитура — Blum (Австрия) и Hettich (Германия). По запросу — массив дерева и шпон. Все материалы сертифицированы.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-question">
+          Есть ли рассрочка?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Да, предоставляем рассрочку 0% на срок до 6 месяцев без участия банка. Первоначальный взнос — от 50%. Подробности обсудим на встрече.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Выезжаете ли за пределы Владивостока?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Да, работаем по всему Приморскому краю. Доставка и монтаж за пределами Владивостока рассчитываются индивидуально.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Что входит в гарантию?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">5 лет на корпус и фурнитуру. Бесплатная регулировка петель и механизмов в течение всего гарантийного периода. Выезд мастера — бесплатно.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="section-label reveal" style="justify-content:center">Готовы начать?</div>
+    <h2 class="section-title reveal">Закажите бесплатный<br>замер прямо сейчас</h2>
+    <p class="section-desc reveal">Позвоните — и дизайнер приедет в удобное для вас время. Никаких обязательств. Просто поговорим о вашей будущей кухне.</p>
+    <div class="reveal reveal-delay-1">
+      <a href="tel:+79025055657" class="btn-primary" style="font-size:1.05rem;padding:18px 44px">
+        8 (902) 505-56-57
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="font-size:1.5rem">atmosferno<span>.</span>art</div>
+        <p>Мебель на заказ во Владивостоке. Собственное производство, индивидуальный подход, гарантия качества.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Навигация</div>
+        <div class="footer-links">
+          <a href="#services">Услуги</a>
+          <a href="#advantages">Преимущества</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#about">О компании</a>
+          <a href="#faq">Вопросы</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Услуги</div>
+        <div class="footer-links">
+          <a href="#services">Кухни на заказ</a>
+          <a href="#services">Шкафы-купе</a>
+          <a href="#services">Гардеробные</a>
+          <a href="#services">Детские</a>
+          <a href="#services">Прихожие</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Контакты</div>
+        <div class="footer-links">
+          <a href="tel:+79025055657">8 (902) 505-56-57</a>
+          <a href="https://www.instagram.com/atmosferno.art/" target="_blank" rel="noopener">Instagram</a>
+          <a>Владивосток, р-н Первая Речка</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Atmosferno.art. Все права защищены.</span>
+      <span>Мебель на заказ во Владивостоке</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FIXED CALL BUTTON (mobile) ═══ -->
+<a href="tel:+79025055657" class="fixed-call" aria-label="Позвонить">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+</a>
+
+<script>
+// ═══ HEADER SCROLL ═══
+const header = document.getElementById('header');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive: true});
+
+// ═══ MOBILE NAV ═══
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobileNav');
+burger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobileNav() {
+  mobileNav.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══ REVEAL ON SCROLL ═══
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ═══ FAQ ACCORDION ═══
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isActive = item.classList.contains('active');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-answer').style.maxHeight = null;
+    });
+
+    // Open clicked if was closed
+    if (!isActive) {
+      item.classList.add('active');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// ═══ SMOOTH SCROLL ═══
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
